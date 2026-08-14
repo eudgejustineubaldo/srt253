@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Sorting The Array</h2>
+
+<input type="text" id="arrayInput" placeholder="enter numbers">
+<button onclick="sortArray()">Sort</button>
+
+<p id="original"></p>
+<p id="sorted"></p>
+
+<script>
+function sortArray() {
+    let numbers = document.getElementById("arrayInput").value.split(",").map(Number);
+
+    let original = "Original Array:<br>";
+
+    for (let i = 0; i < numbers.length; i++) {
+        original += "Index " + i + ": " + numbers[i] + "<br>";
+    }
+    document.getElementById("original").innerHTML = original;
+
+    for (let i = 0; i < numbers.length - 1; i++) {
+        for (let j = 0; j < numbers.length - 1 - i; j++) {
+            if (numbers[j] > numbers[j + 1]) {
+                let temp = numbers[j];
+                numbers[j] = numbers[j + 1];
+                numbers[j + 1] = temp;
+            }
+        }
+    }
+    let sorted = "Sorted Array:<br>";
+    for (let i = 0; i < numbers.length; i++) {
+        sorted += "Index " + i + ": " + numbers[i] + "<br>";
+    }
+    document.getElementById("sorted").innerHTML = sorted;
+}
+</script>
+</body>
+</html>
